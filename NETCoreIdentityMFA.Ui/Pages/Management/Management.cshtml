@@ -1,0 +1,220 @@
+﻿@page "~/management"
+@model NETCoreIdentityMFA.Ui.Pages.Management.ManagementModel
+@{
+    ViewData["Title"] = "Management Page";
+    ViewData["ccs"] = "";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+
+@section Css {
+    <link rel="stylesheet" href="~/assets/css/vendor/charts.css">
+}
+
+@section Scripts {
+    <script src="~/assets/vendor/apexcharts/apexcharts.js"></script>
+    <script src="~/assets/js/project/project-team-management.js"></script>
+}
+
+<main class="app-body border">
+    <!-- page header, Breadcrumb and page action btn -->
+    <div class="page-header py-2 p-lg-4">
+        <div class="container-fluid">
+            <div class="d-flex flex-wrap justify-content-between align-items-center">
+                <div class="align-items-lg-start d-flex flex-column justify-content-center">
+                    <h1 class="fs-5 section-title mb-0">Team Management</h1>
+                    <h2 class="small text-muted fw-normal">Welcome back to DashQ workspace.</h2>
+                </div>
+                <div class="d-flex gap-1 align-items-center flex-fill flex-sm-grow-0 border border-secondary-subtle rounded-pill px-2 mt-2 mt-md-0">
+                    <input class="form-control fs-14 border-0 bg-transparent rounded-pill js-daterange focus-ring-none" type="text" name="daterange" aria-label="Date Range Filter">
+                    <div class="vr"></div>
+                    <div class="d-flex gap-1">
+                        <button class="btn fs-14 btn-link px-2 btn-ripple" aria-label="Share with"><i class="bi bi-share"></i></button>
+                        <button class="btn fs-14 btn-link px-2 btn-ripple" aria-label="PDF Download"><i class="bi bi-filetype-pdf"></i></button>
+                        <button class="btn fs-14 btn-link px-2 btn-ripple btn-fullscreen-main d-none d-sm-inline-block" data-bs-toggle="tooltip" data-bs-title="Main App Body Fullscreen" aria-label="Main App Body Fullscreen"><i class="bi bi-fullscreen"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="py-2 p-lg-4">
+        <div class="container-fluid">
+            <div class="row g-3">
+                <div class="col-xl-4 col-lg-12">
+                    <!-- New row start -->
+                    <div class="row g-3">
+                        <div class="col-xl-6 col-lg-3 col-md-6 col-sm-6">
+                            <div class="card rounded-4 mt-0 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <small>Total<br> Employees</small>
+                                    <span class="badge bg-danger-subtle rounded-pill text-danger">+5.4%</span>
+                                </div>
+                                <h3 class="mt-3 mb-1">8,842</h3>
+                                <small class="text-muted">Last month: <strong>8,910</strong></small>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-3 col-md-6 col-sm-6">
+                            <div class="card rounded-4 mt-0 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <small>Customer Satisfaction</small>
+                                    <span class="badge bg-success-subtle rounded-pill text-success">+6.8%</span>
+                                </div>
+                                <h3 class="mt-3 m1-0">91%</h3>
+                                <small class="text-muted">Trend: Positive</small>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-3 col-md-6 col-sm-6">
+                            <div class="card rounded-4 mt-0 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <small>New<br> Employees</small>
+                                    <span class="badge bg-success-subtle rounded-pill text-success">+15.2%</span>
+                                </div>
+                                <h3 class="mt-3 mb-1">3,186</h3>
+                                <small class="text-muted">Growth: Accelerating</small>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-3 col-md-6 col-sm-6">
+                            <div class="card rounded-4 mt-0 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <small>Avg Response Time</small>
+                                    <span class="badge bg-secondary-subtle rounded-pill text-secondary">+1.81%</span>
+                                </div>
+                                <h3 class="mt-3 mb-1">1.6 hrs</h3>
+                                <small class="text-muted">Time: Average</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="card rounded-4 mt-0 h-100">
+                        <div class="card-body pb-0 border-bottom">
+                            <h6 class="mb-3">Leads Overview (Monthly)</h6>
+                            <div id="leadsMonthChart"></div>
+                        </div>
+                        <div class="row g-0">
+                            <div class="col-6 p-3">
+                                <div class="d-flex align-items-center justify-content-between mb-1">
+                                    <h5 class="mb-0">675</h5>
+                                    <span class="badge fs-12 bg-primary-subtle text-primary">+9.1%</span>
+                                </div>
+                                <small>Active Leads</small>
+                            </div>
+                            <div class="col-6 p-3 border-start">
+                                <div class="d-flex align-items-center justify-content-between mb-1">
+                                    <h5 class="mb-0">567</h5>
+                                    <span class="badge fs-12 bg-success-subtle text-success">+6.76%</span>
+                                </div>
+                                <small>Converted Leads</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="card rounded-4 mt-0 p-1 h-100">
+                        <div class="card-body rounded-4 bg-primary-subtle border border-primary border-dashed">
+                            <h5 class="mb-2">Workforce Health Score <span class="badge bg-success-subtle rounded-pill text-success">87%</span></h5>
+                            <small class="text-muted">Based on workload & response time</small>
+                            <div id="healthTrend"></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-3">
+                            <div class="d-flex flex-column">
+                                <h5 class="mb-1">4,876</h5>
+                                <small>Active Members</small>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h5 class="mb-1" class="text-danger">109</h5>
+                                <small>Overloaded</small>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h5 class="mb-1 text-success">+12%</h5>
+                                <small>Idle Capacity</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-8">
+                    <div class="card rounded-4 mt-0">
+                        <div class="card-body pb-0">
+                            <div class="d-flex justify-content-between mb-3">
+                                <h6 class="mb-0">Team Performances</h6>
+                                <i class="bi bi-three-dots"></i>
+                            </div>
+                            <div id="teamPerformanceChart"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="row g-3">
+                        <div class="col-xl-12 col-lg-6 col-md-6">
+                            <div class="card rounded-4 mt-0">
+                                <div class="card-body p-lg-4">
+                                    <div class="d-flex align-items-center justify-content-between mb-4">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="avatar avatar-md avatar-text bg-primary-gradient fs-5">TD</div>
+                                            <div>
+                                                <h6 class="mb-0 fw-semibold">Team Designer</h6>
+                                                <small class="text-muted">Top Team of the Month</small>
+                                            </div>
+                                        </div>
+                                        <i class="bi fs-4 bi-trophy-fill"></i>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div>
+                                            <h6 class="mb-0 fw-semibold">198</h6>
+                                            <small class="text-muted">Project</small>
+                                        </div>
+                                        <div class="vr"></div>
+                                        <div class="d-flex align-items-center gap-3 justify-content-between flex-grow-1">
+                                            <div>
+                                                <h6 class="mb-0 fw-semibold">34 people</h6>
+                                                <small class="text-muted">Members</small>
+                                            </div>
+                                            <div class="d-flex align-items-center avatar-group ps-2">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-1.png" loading="lazy" alt="avatar-1">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-2.png" loading="lazy" alt="avatar-2">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-3.png" loading="lazy" alt="avatar-3">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-4.png" loading="lazy" alt="avatar-4">
+                                                <div class="avatar avatar-sm border border-2 border-white d-flex align-items-center justify-content-center bg-success">
+                                                    <span class="avatar-text" style="font-size:.7rem;">+30</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-12 col-lg-6 col-md-6">
+                            <div class="card rounded-4 mt-0">
+                                <div class="card-body p-lg-4">
+                                    <div class="d-flex align-items-center justify-content-between mb-4">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img class="avatar avatar-md border border-2 border-white" src="../assets/images/avatar/avatar-7.png" loading="lazy" alt="avatar-7">
+                                            <div>
+                                                <h6 class="mb-0 fw-semibold">Aarav Patel</h6>
+                                                <small class="text-muted">Employee of the Month</small>
+                                            </div>
+                                        </div>
+                                        <i class="bi fs-4 bi-trophy"></i>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div>
+                                            <h6 class="mb-0 fw-semibold">37</h6>
+                                            <small class="text-muted">Project</small>
+                                        </div>
+                                        <div class="vr"></div>
+                                        <div class="d-flex align-items-center gap-3 justify-content-between flex-grow-1">
+                                            <div>
+                                                <h6 class="mb-0 fw-semibold">Sr. React Developer</h6>
+                                                <small class="text-muted">Designation</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

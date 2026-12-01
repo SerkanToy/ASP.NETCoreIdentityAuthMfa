@@ -1,32 +1,42 @@
+using Microsoft.AspNetCore.Authorization;
+using NETCoreIdentityMFA.Ui.Models.PolicyAuthorization.Handler;
+using System.Security.Claims;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 
-builder.Services.AddAuthentication("CookieAuth")
-    .AddCookie("CookieAuth", opt =>
+builder.Services.AddAuthentication(options => 
+    options.DefaultScheme = "CookieAuth"
+).AddCookie("CookieAuth", opt =>
     {
         opt.Cookie.Name = "CookieAuth";
         opt.LoginPath = "/Login";
         opt.LogoutPath = "/Logout";
-        opt.AccessDeniedPath = "/AccessDenied";
+        opt.AccessDeniedPath = "/accessdenied";
+        opt.ExpireTimeSpan = TimeSpan.FromSeconds(200);
     });
 
-builder.Services.AddAuthentication("AdminCookieAuth")
+/*builder.Services.AddAuthentication("AdminCookieAuth")
     .AddCookie("AdminCookieAuth", opt =>
     {
         opt.Cookie.Name = "AdminCookieAuth";
         opt.LoginPath = "/Login";
         opt.LogoutPath = "/Logout";
-        opt.AccessDeniedPath = "/AccessDenied";
-    });
+        opt.AccessDeniedPath = "/accessdenied";
+    });*/
 
 builder.Services.AddAuthorization(opt =>
 {
-    opt.AddPolicy(name:"ArchiveDepartman",policy => policy.RequireClaim("Department", "archive"));
-    opt.AddPolicy(name: "ManagerOnly", policy => policy.RequireClaim("Manager").RequireClaim("Admin"));
-    opt.AddPolicy(name: "ManagerOnly", policy => policy.RequireClaim("Admin"));
+    opt.AddPolicy(name: "ArchiveDepartman", policy => policy.RequireClaim("Departman", "Archive").RequireClaim("Admin"));
+    opt.AddPolicy(name: "ManagerOnly", policy => policy.RequireAssertion(addPolicy =>
+        addPolicy.User.HasClaim(v => v.Type == "Admin" || v.Type == "Manager")
+    ));
+    opt.AddPolicy(name: "AdminOnly", policy => policy.RequireClaim("Admin"));
 });
+
+builder.Services.AddScoped<IAuthorizationHandler, DepartmanAuthorizationHandler>();
 
 var app = builder.Build();
 
@@ -44,6 +54,7 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
 
 app.MapStaticAssets();
 app.MapRazorPages()

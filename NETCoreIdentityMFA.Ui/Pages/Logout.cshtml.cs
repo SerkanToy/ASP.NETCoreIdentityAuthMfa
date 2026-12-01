@@ -8,7 +8,7 @@ namespace NETCoreIdentityMFA.Ui.Pages
     [Authorize(AuthenticationSchemes = "CookieAuth")]
     public class LogoutModel : PageModel
     {
-        public async Task<IActionResult> OnPostLogOutAsync()
+        public async Task<IActionResult> OnPostLogOut()
         {
             await HttpContext.SignOutAsync("CookieAuth");
             return await Task.Run(() => { return RedirectToPage("/Index"); });

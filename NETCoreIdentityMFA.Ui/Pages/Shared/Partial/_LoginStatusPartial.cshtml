@@ -34,7 +34,7 @@
                         <div class="mb-4">
                             <h6 class="mb-0">@User.FindFirst("FullName")!.Value</h6>
                             <p class="small">@User.Identity.Name</p>
-                            <form method="post" class="form-inline" asp-page="logout" asp-page-handler="LogOut">
+                            <form method="post" class="form-inline" asp-page="~/logout" asp-page-handler="LogOut">
                                <button type="submit" class="btn btn-primary text-uppercase w-100 rounded-pill">Logout</button>
                            </form>
                         </div>

@@ -1,0 +1,357 @@
+﻿@page "~/employees"
+@model NETCoreIdentityMFA.Ui.Pages.Employees.EmployeesModel
+@{
+    ViewData["Title"] = "Employees Page";
+    ViewData["ccs"] = "";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+
+
+<main class="app-body border">
+    <!-- page header, Breadcrumb and page action btn -->
+    <div class="page-header py-2 py-lg-4 p-lg-4">
+        <div class="container-fluid">
+            <div class="d-flex flex-wrap justify-content-between align-items-center">
+                <div class="align-items-lg-start d-flex flex-column justify-content-center">
+                    <h1 class="fs-5 section-title mb-0">All Employees</h1>
+                    <h2 class="small text-muted fw-normal">Welcome back to DashQ workspace.</h2>
+                </div>
+                <div class="d-flex gap-1 align-items-center flex-fill flex-sm-grow-0 border border-secondary-subtle rounded-pill px-2 mt-2 mt-md-0">
+                    <input class="form-control fs-14 border-0 bg-transparent rounded-pill js-daterange focus-ring-none" type="text" name="daterange" aria-label="Date Range Filter">
+                    <div class="vr"></div>
+                    <div class="d-flex gap-1">
+                        <button class="btn fs-14 btn-link px-2 btn-ripple" aria-label="Share with"><i class="bi bi-share"></i></button>
+                        <button class="btn fs-14 btn-link px-2 btn-ripple" aria-label="PDF Download"><i class="bi bi-filetype-pdf"></i></button>
+                        <button class="btn fs-14 btn-link px-2 btn-ripple btn-fullscreen-main d-none d-sm-inline-block" data-bs-toggle="tooltip" data-bs-title="Main App Body Fullscreen" aria-label="Main App Body Fullscreen"><i class="bi bi-fullscreen"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="py-2 py-lg-4 p-lg-4">
+        <div class="container-fluid">
+            <ul class="list-unstyled row g-3 g-lg-2 mb-0">
+                <li class="col-12 sticky-lg-top z-1">
+                    <div class="rounded-4 card-body d-flex flex-wrap flex-row align-items-center px-lg-4 gap-3 gap-lg-4 p-3 bg-dark" data-bs-theme="dark">
+                        <div>
+                            <h6 class="mb-1 fw-bold text-white">786</h6>
+                            <small class="text-muted"><i class="bi bi-people"></i> Total Employees</small>
+                        </div>
+                        <div class="vr"></div>
+                        <div>
+                            <h6 class="mb-1 fw-bold text-white">76</h6>
+                            <small class="text-muted">On Leave</small>
+                        </div>
+                        <div class="vr"></div>
+                        <div>
+                            <h6 class="mb-1 fw-bold text-white">235</h6>
+                            <small class="text-muted"><i class="bi bi-person-workspace"></i> Remote</small>
+                        </div>
+                        <div class="vr"></div>
+                        <div>
+                            <h6 class="mb-1 fw-bold text-white">689</h6>
+                            <small class="text-muted"><i class="bi bi-tag text-success"></i> Active</small>
+                        </div>
+                        <div class="ms-xl-auto flex-grow-1">
+                            <div class="form-floating ms-xl-5">
+                                <input type="text" class="form-control" name="Search Employee" placeholder="Search...">
+                                <label>Search...</label>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-2.png" loading="lazy" alt="avatar-1">
+                        <a href="hr-employee-profile.html" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Alex Morgan</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> Front-End Developer</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 22 June 2022</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> alex.m@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 987 654 3210</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Active</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple" aria-label="Chat"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="hr-employee-profile.html"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger" aria-label="Delete"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-3.png" loading="lazy" alt="avatar-2">
+                        <a href="hr-employee-profile.html" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Sofia Rodriguez</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> UI/UX Designer</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 15 Jan 2023</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> sofia.r@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 234 567 8901</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-warning-subtle text-warning border border-warning-subtle">On Leave</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-13.png" loading="lazy" alt="avatar-3">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Arjun Mehta</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> Project Manager</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 10 March 2021</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> arjun.m@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +91 98765 43210</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Active</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-14.png" loading="lazy" alt="avatar">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Sarah Jenkins</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> HR Director</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 05 May 2019</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> s.jenkins@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 555 0199</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Active</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-15.png" loading="lazy" alt="avatar">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Marcus Chen</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> Backend Developer</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 12 Sept 2022</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> m.chen@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 444 0233</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-info-subtle text-info border border-info-subtle">Remote</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-4.png" loading="lazy" alt="avatar">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Aaliyah Khan</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> Marketing Manager</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 30 Oct 2021</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> a.khan@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 777 0988</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Active</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-5.png" loading="lazy" alt="avatar">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Jordan Smith</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> QA Engineer</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 14 Feb 2022</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> j.smith@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 888 0122</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle">Resigned</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-6.png" loading="lazy" alt="avatar">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Elena Rodriguez</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> Data Analyst</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 02 Aug 2023</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> e.rodriguez@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 999 0455</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle">Probation</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-7.png" loading="lazy" alt="avatar">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">David Wilson</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> Sales Representative</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 11 Nov 2020</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> d.wilson@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 333 0877</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Active</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li class="col-md-12 col-sm-6">
+                    <article class="card p-3 p-lg-4 rounded-4 d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start mt-0">
+                        <img class="avatar avatar-xl rounded-4 border border-2 border-white shadow" src="../assets/images/avatar/avatar-8.png" loading="lazy" alt="avatar">
+                        <a href="#" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start color-inherit text-decoration-none">
+                            <h6 class="mb-1 fw-bold">Linda Thompson</h6>
+                            <p class="mb-1 small"><i class="bi bi-person-workspace"></i> Office Manager</p>
+                            <span class="small"><i class="bi bi-calendar2-date"></i> 19 April 2018</span>
+                        </a>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-3">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Contact Detail:</p>
+                            <div class="d-flex flex-column gap-2 gap-lg-1 small">
+                                <span><i class="bi bi-envelope"></i> l.thompson@example.com</span>
+                                <span><i class="bi bi-telephone"></i> +01 111 0566</span>
+                            </div>
+                        </div>
+                        <div class="flex-wrap gap-1 my-2 my-md-0 col-lg-2">
+                            <p class="fs-12 text-uppercase opacity-50 mb-2" style="font-size: 12px;">Status:</p>
+                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">Active</span>
+                        </div>
+                        <div class="flex-wrap gap-0">
+                            <p class="fs-12 text-uppercase opacity-50 mb-1" style="font-size: 12px;">Action:</p>
+                            <div class="d-flex gap-1">
+                                <button class="btn bg-body-tertiary btn-ripple"><i class="bi bi-chat"></i></button>
+                                <a class="btn bg-primary-subtle btn-ripple text-primary" href="#"><i class="bi bi-eye"></i></a>
+                                <button class="btn bg-danger-subtle btn-ripple text-danger"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
