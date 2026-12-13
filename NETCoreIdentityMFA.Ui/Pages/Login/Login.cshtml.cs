@@ -29,7 +29,7 @@ namespace NETCoreIdentityMFA.Ui.Pages.Login
                     new Claim("FullName","Admin ADMİN"),
                     //new Claim("Departman","Archive"),  
                     new Claim("Admin","true"),
-                    //new Claim("Manager","true")
+                    new Claim("EmploymentDate","2026-01-01")
                 };
 
                 var identity = new ClaimsIdentity(claims, "CookieAuth");

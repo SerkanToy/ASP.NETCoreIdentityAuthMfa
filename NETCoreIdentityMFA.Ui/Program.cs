@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
+using NETCoreIdentityMFA.Ui.Models.PolicyAuthorization;
 using NETCoreIdentityMFA.Ui.Models.PolicyAuthorization.Handler;
-using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,9 +34,17 @@ builder.Services.AddAuthorization(opt =>
         addPolicy.User.HasClaim(v => v.Type == "Admin" || v.Type == "Manager")
     ));
     opt.AddPolicy(name: "AdminOnly", policy => policy.RequireClaim("Admin"));
+    opt.AddPolicy(name: "HRManager", policy => policy.Requirements.Add(new HRManagerProbationRequirement(3)));
 });
 
-builder.Services.AddScoped<IAuthorizationHandler, DepartmanAuthorizationHandler>();
+builder.Services.AddSingleton<IAuthorizationHandler, DepartmanAuthorizationHandler>();
+builder.Services.AddSingleton<IAuthorizationHandler, HRManagerProbationHandler>();
+
+builder.Services.AddHttpClient("Api", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration.GetSection("ApiUrl").Value!);
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
+});
 
 var app = builder.Build();
 

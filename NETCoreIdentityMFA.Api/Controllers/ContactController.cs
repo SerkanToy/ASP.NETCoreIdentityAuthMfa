@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace NETCoreIdentityMFA.Api.Controllers
 {
-    [Route("[controller]")]
+    [Route("[controller]/[action]")]
     [ApiController]
     public class ContactController : ControllerBase
     {

@@ -1,0 +1,477 @@
+﻿@page "~/projectlist"
+@model NETCoreIdentityMFA.Ui.Pages.ProjectList.ProjectListModel
+@{
+    ViewData["Title"] = "Project List";
+    ViewData["ccs"] = "body-layout sm";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+@section Css {
+
+}
+
+@section Scripts {
+
+}
+
+<main class="app-body border">
+    <div class="container-fluid">
+        <div class="d-flex flex-row">
+            <!-- Body Sidebar menu -->
+            <nav class="navbar navbar-expand-lg p-0">
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasBodyMenu">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">My Projects</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <div class="body-sidebar p-3 d-flex flex-column">
+                            <div class="d-flex flex-column gap-3 mb-3">
+                                <div class="position-relative">
+                                    <img class="avatar avatar-xl border border-2 shadow-sm" src="../assets/images/avatar/avatar-1.png" loading="lazy" alt="User Avatar">
+                                    <span class="position-absolute bottom-0 ms-2 start-0 bg-success rounded-circle border border-white" style="width:12px;height:12px;"></span>
+                                </div>
+                                <div>
+                                    <h6 class="fw-semibold mb-0">Advait Patel</h6>
+                                    <span class="text-muted small">advait.patel@gmail.com</span>
+                                </div>
+                            </div>
+                            <a href="project-create.html" class="btn btn-primary text-white rounded-3 w-100 d-flex align-items-center justify-content-center gap-2 btn-ripple"><i class="bi bi-plus-circle"></i>New Project</a>
+                            <p class="small text-muted mb-1 mt-3">Project Menu</p>
+                            <ul class="menu-list lh-lg ps-3">
+                                <li><a class="nav-link active" href="#">All Project</a></li>
+                                <li><a class="nav-link" href="#">On Hold</a></li>
+                                <li><a class="nav-link" href="#">Completed</a></li>
+                                <li><a class="nav-link" href="#">Up coming</a></li>
+                                <li><a class="nav-link" href="#">Trash</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="body-content py-2 py-lg-4 p-lg-4 flex-grow-1">
+                <!-- page header, Breadcrumb and page action btn -->
+                <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-3">
+                    <div class="d-inline-flex align-items-start gap-2">
+                        <button class="btn p-0 btn-link btn-navbar-collapse d-none d-lg-block" type="button"><i class="bi bi-arrow-left-circle-fill"></i></button>
+                        <div>
+                            <h1 class="fs-5 section-title mb-0">My Project List</h1>
+                            <h2 class="small text-muted fw-normal">Welcome back to DashQ workspace.</h2>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-1 align-items-center flex-fill flex-sm-grow-0 border border-secondary-subtle rounded-pill px-2 mt-2 mt-md-0">
+                        <input class="form-control fs-14 border-0 bg-transparent rounded-pill js-daterange focus-ring-none" type="text" name="daterange" aria-label="Date Range Filter">
+                        <div class="vr"></div>
+                        <div class="d-flex gap-1">
+                            <button class="btn fs-14 btn-link px-2 btn-ripple" aria-label="Share with"><i class="bi bi-share"></i></button>
+                            <button class="btn fs-14 btn-link px-2 btn-ripple" aria-label="PDF Download"><i class="bi bi-filetype-pdf"></i></button>
+                            <button class="btn fs-14 btn-link px-2 btn-ripple btn-fullscreen-main d-none d-sm-inline-block" data-bs-toggle="tooltip" data-bs-title="Main App Body Fullscreen" aria-label="Main App Body Fullscreen"><i class="bi bi-fullscreen"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-unstyled row g-3 g-lg-2 mb-3 li_animate">
+                    @if (Model.Projects != null)
+                    {
+                        foreach (var item in Model.Projects)
+                        {
+                            <li class="col-md-12 col-sm-6">
+                                <article class="card mini rounded-4">
+                                    <div class="card-title d-flex align-items-center justify-content-between px-3 rounded-top-4">
+                                        <div class="fs-12 opacity-75 text-truncate">
+                                            #@item.VeriNo
+                                        </div>
+                                        <div class="dropdown d-flex align-items-center gap-2">
+                                            <a href="#" aria-label="add new in cards"><i class="bi bi-plus"></i></a>
+                                            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Card Action"><i class="bi bi-three-dots"></i></a>
+                                            <ul class="dropdown-menu li_animate shadow rounded-4 p-3 fs-14">
+                                                <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-share"></i>Share</a></li>
+                                                <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-pencil-square"></i>Remane</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-box-arrow-up-right"></i>Copy Link Address</a></li>
+                                                <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-arrows-move"></i>Move to</a></li>
+                                                <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-copy"></i>Copy to</a></li>
+                                                <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-shield-check"></i>Make Private</a></li>
+                                                <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-download"></i>Download</a></li>
+                                                
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Project name and action -->
+                                    <div class="card-body d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start">
+                                        <img class="avatar avatar-lg rounded-4 border border-2 border-white" src="../assets/images/brand-logos/brand-1.png" loading="lazy" alt="avatar-1">
+                                        <a href="project-detail.html" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start text-decoration-none color-inherit">
+                                            <h6 class="mb-0 mt-md-2"> @item.Name</h6>
+                                            <p class="mb-0">@item.Explanation</p>
+                                        </a>
+                                        <div class="flex-wrap gap-1 my-2 my-md-0 col-md-2 d-none d-md-inline-block">
+                                            <p class="fs-12 mb-2">Status:</p>
+                                            <span class="badge rounded-pill bg-primary-subtle text-primary">Active</span>
+                                        </div>
+                                        <div class="flex-wrap gap-0">
+                                            <p class="fs-12 mb-1">Action:</p>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-ripple btn-light btn-sm" aria-label="Chat" data-bs-toggle="offcanvas" data-bs-target="#chat_drawer" aria-controls="chat_drawer"><i class="bi bi-chat"></i></button>
+                                                <a class="btn btn-ripple btn-light btn-sm" href="project-detail.html" aria-label="project detail"><i class="bi bi-eye"></i></a>
+                                                <button class="btn btn-ripple btn-light btn-sm" aria-label="Delete"><i class="bi bi-trash3"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Project information -->
+                                    <div class="card-body d-flex align-items-center justify-content-between gap-3 gap-md-4 border-top">
+                                        <div>
+                                            <small class="text-muted fs-12">Deadline</small>
+                                            <h6 class="mb-0 fw-semibold">12 May 2026</h6>
+                                        </div>
+                                        <div class="vr d-none d-md-inline-block"></div>
+                                        <div class="d-none d-md-inline-block col-md-2">
+                                            <small class="text-muted fs-12">Client</small>
+                                            <a class="d-flex align-items-center gap-1 small text-decoration-none color-inherit" href="#"><img class="avatar avatar-xs" src="../assets/images/avatar/avatar-1.png" alt="client avatar">Acme Corp</a>
+                                        </div>
+                                        <div class="vr"></div>
+                                        <div>
+                                            <small class="text-muted fs-12">Team</small>
+                                            <div class="d-flex align-items-center avatar-group ps-2">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-1.png" loading="lazy" alt="avatar-1">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-2.png" loading="lazy" alt="avatar-2">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-3.png" loading="lazy" alt="avatar-3">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-4.png" loading="lazy" alt="avatar-4">
+                                                <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-5.png" loading="lazy" alt="avatar-5">
+                                                <div class="avatar avatar-sm border border-2 border-white d-flex align-items-center justify-content-center bg-success">
+                                                    <span class="avatar-text" style="font-size:.7rem;">+5</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="vr d-none d-md-inline-block"></div>
+                                        <div class="gap-1 my-2 my-md-0 flex-grow-1 d-none d-md-inline-block">
+                                            <p class="fs-12 mb-2">Progress:</p>
+                                            <div class="progress" style="height:3px;">
+                                                <div class="progress-bar bg-warning" style="width: 40%"></div>
+                                            </div>
+                                            <small class="text-muted">40%</small>
+                                        </div>
+                                    </div>
+                                </article>
+                            </li>
+                        }
+                    }
+                    <li class="col-md-12 col-sm-6">
+                        <article class="card mini rounded-4">
+                            <div class="card-title d-flex align-items-center justify-content-between px-3 rounded-top-4">
+                                <div class="fs-12 opacity-75 text-truncate">
+                                    #PRJ-001
+                                </div>
+                                <div class="dropdown d-flex align-items-center gap-2">
+                                    <a href="#" aria-label="add new in cards"><i class="bi bi-plus"></i></a>
+                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Card Action"><i class="bi bi-three-dots"></i></a>
+                                    <ul class="dropdown-menu li_animate shadow rounded-4 p-3 fs-14">
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-share"></i>Share</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-pencil-square"></i>Remane</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-box-arrow-up-right"></i>Copy Link Address</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-arrows-move"></i>Move to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-copy"></i>Copy to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-shield-check"></i>Make Private</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-download"></i>Download</a></li>
+                                                
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Project name and action -->
+                            <div class="card-body d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start">
+                                <img class="avatar avatar-lg rounded-4 border border-2 border-white" src="../assets/images/brand-logos/brand-1.png" loading="lazy" alt="avatar-1">
+                                <a href="project-detail.html" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start text-decoration-none color-inherit">
+                                    <h6 class="mb-0 mt-md-2">CRM Dashboard</h6>
+                                    <p class="mb-0">Customer relationship management system</p>
+                                </a>
+                                <div class="flex-wrap gap-1 my-2 my-md-0 col-md-2 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Status:</p>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary">Active</span>
+                                </div>
+                                <div class="flex-wrap gap-0">
+                                    <p class="fs-12 mb-1">Action:</p>
+                                    <div class="d-flex gap-1">
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Chat" data-bs-toggle="offcanvas" data-bs-target="#chat_drawer" aria-controls="chat_drawer"><i class="bi bi-chat"></i></button>
+                                        <a class="btn btn-ripple btn-light btn-sm" href="project-detail.html" aria-label="project detail"><i class="bi bi-eye"></i></a>
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Delete"><i class="bi bi-trash3"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project information -->
+                            <div class="card-body d-flex align-items-center justify-content-between gap-3 gap-md-4 border-top">
+                                <div>
+                                    <small class="text-muted fs-12">Deadline</small>
+                                    <h6 class="mb-0 fw-semibold">12 May 2026</h6>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="d-none d-md-inline-block col-md-2">
+                                    <small class="text-muted fs-12">Client</small>
+                                    <a class="d-flex align-items-center gap-1 small text-decoration-none color-inherit" href="#"><img class="avatar avatar-xs" src="../assets/images/avatar/avatar-1.png" alt="client avatar">Acme Corp</a>
+                                </div>
+                                <div class="vr"></div>
+                                <div>
+                                    <small class="text-muted fs-12">Team</small>
+                                    <div class="d-flex align-items-center avatar-group ps-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-1.png" loading="lazy" alt="avatar-1">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-2.png" loading="lazy" alt="avatar-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-3.png" loading="lazy" alt="avatar-3">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-4.png" loading="lazy" alt="avatar-4">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-5.png" loading="lazy" alt="avatar-5">
+                                        <div class="avatar avatar-sm border border-2 border-white d-flex align-items-center justify-content-center bg-success">
+                                            <span class="avatar-text" style="font-size:.7rem;">+5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="gap-1 my-2 my-md-0 flex-grow-1 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Progress:</p>
+                                    <div class="progress" style="height:3px;">
+                                        <div class="progress-bar bg-warning" style="width: 40%"></div>
+                                    </div>
+                                    <small class="text-muted">40%</small>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="col-md-12 col-sm-6">
+                        <article class="card mini rounded-4">
+                            <div class="card-title d-flex align-items-center justify-content-between px-3 rounded-top-4">
+                                <div class="fs-12 opacity-75 text-truncate">
+                                    #PRJ-001
+                                </div>
+                                <div class="dropdown d-flex align-items-center gap-2">
+                                    <a href="#" aria-label="add new in cards"><i class="bi bi-plus"></i></a>
+                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Card Action"><i class="bi bi-three-dots"></i></a>
+                                    <ul class="dropdown-menu li_animate shadow rounded-4 p-3 fs-14">
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-share"></i>Share</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-pencil-square"></i>Remane</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-box-arrow-up-right"></i>Copy Link Address</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-arrows-move"></i>Move to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-copy"></i>Copy to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-shield-check"></i>Make Private</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-download"></i>Download</a></li>
+                                                
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Project name and action -->
+                            <div class="card-body d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start">
+                                <img class="avatar avatar-lg rounded-4 border border-2 border-white" src="../assets/images/brand-logos/brand-2.png" loading="lazy" alt="avatar-1">
+                                <a href="project-detail.html" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start text-decoration-none color-inherit">
+                                    <h6 class="mb-0 mt-md-2">FinTech Mobile App</h6>
+                                    <p class="mb-0">Secure digital payments and wallet system</p>
+                                </a>
+                                <div class="flex-wrap gap-1 my-2 my-md-0 col-md-2 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Status:</p>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary">Active</span>
+                                </div>
+                                <div class="flex-wrap gap-0">
+                                    <p class="fs-12 mb-1">Action:</p>
+                                    <div class="d-flex gap-1">
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Chat" data-bs-toggle="offcanvas" data-bs-target="#chat_drawer" aria-controls="chat_drawer"><i class="bi bi-chat"></i></button>
+                                        <a class="btn btn-ripple btn-light btn-sm" href="project-detail.html" aria-label="project detail"><i class="bi bi-eye"></i></a>
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Delete"><i class="bi bi-trash3"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project information -->
+                            <div class="card-body d-flex align-items-center justify-content-between gap-3 gap-md-4 border-top">
+                                <div>
+                                    <small class="text-muted fs-12">Deadline</small>
+                                    <h6 class="mb-0 fw-semibold">17 Jun 2026</h6>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="d-none d-md-inline-block col-md-2">
+                                    <small class="text-muted fs-12">Client</small>
+                                    <a class="d-flex align-items-center gap-1 small text-decoration-none color-inherit" href="#"><img class="avatar avatar-xs" src="../assets/images/avatar/avatar-2.png" alt="client avatar">PayNext</a>
+                                </div>
+                                <div class="vr"></div>
+                                <div>
+                                    <small class="text-muted fs-12">Team</small>
+                                    <div class="d-flex align-items-center avatar-group ps-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-1.png" loading="lazy" alt="avatar-1">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-2.png" loading="lazy" alt="avatar-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-3.png" loading="lazy" alt="avatar-3">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-4.png" loading="lazy" alt="avatar-4">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-5.png" loading="lazy" alt="avatar-5">
+                                        <div class="avatar avatar-sm border border-2 border-white d-flex align-items-center justify-content-center bg-success">
+                                            <span class="avatar-text" style="font-size:.7rem;">+5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="gap-1 my-2 my-md-0 flex-grow-1 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Progress:</p>
+                                    <div class="progress" style="height:3px;">
+                                        <div class="progress-bar bg-warning" style="width: 40%"></div>
+                                    </div>
+                                    <small class="text-muted">40%</small>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="col-md-12 col-sm-6">
+                        <article class="card mini rounded-4">
+                            <div class="card-title d-flex align-items-center justify-content-between px-3 rounded-top-4">
+                                <div class="fs-12 opacity-75 text-truncate">
+                                    #PRJ-003
+                                </div>
+                                <div class="dropdown d-flex align-items-center gap-2">
+                                    <a href="#" aria-label="add new in cards"><i class="bi bi-plus"></i></a>
+                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Card Action"><i class="bi bi-three-dots"></i></a>
+                                    <ul class="dropdown-menu li_animate shadow rounded-4 p-3 fs-14">
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-share"></i>Share</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-pencil-square"></i>Remane</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-box-arrow-up-right"></i>Copy Link Address</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-arrows-move"></i>Move to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-copy"></i>Copy to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-shield-check"></i>Make Private</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-download"></i>Download</a></li>
+                                                
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Project name and action -->
+                            <div class="card-body d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start">
+                                <img class="avatar avatar-lg rounded-4 border border-2 border-white" src="../assets/images/brand-logos/brand-3.png" loading="lazy" alt="avatar-1">
+                                <a href="project-detail.html" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start text-decoration-none color-inherit">
+                                    <h6 class="mb-0 mt-md-2">Marketing Website</h6>
+                                    <p class="mb-0">Responsive website built to improve brand visibility and conversions.</p>
+                                </a>
+                                <div class="flex-wrap gap-1 my-2 my-md-0 col-md-2 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Status:</p>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary">Active</span>
+                                </div>
+                                <div class="flex-wrap gap-0">
+                                    <p class="fs-12 mb-1">Action:</p>
+                                    <div class="d-flex gap-1">
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Chat" data-bs-toggle="offcanvas" data-bs-target="#chat_drawer" aria-controls="chat_drawer"><i class="bi bi-chat"></i></button>
+                                        <a class="btn btn-ripple btn-light btn-sm" href="project-detail.html" aria-label="project detail"><i class="bi bi-eye"></i></a>
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Delete"><i class="bi bi-trash3"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project information -->
+                            <div class="card-body d-flex align-items-center justify-content-between gap-3 gap-md-4 border-top">
+                                <div>
+                                    <small class="text-muted fs-12">Deadline</small>
+                                    <h6 class="mb-0 fw-semibold">9 Aug 2026</h6>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="d-none d-md-inline-block col-md-2">
+                                    <small class="text-muted fs-12">Client</small>
+                                    <a class="d-flex align-items-center gap-1 small text-decoration-none color-inherit" href="#"><img class="avatar avatar-xs" src="../assets/images/avatar/avatar-2.png" alt="client avatar">PayNext</a>
+                                </div>
+                                <div class="vr"></div>
+                                <div>
+                                    <small class="text-muted fs-12">Team</small>
+                                    <div class="d-flex align-items-center avatar-group ps-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-1.png" loading="lazy" alt="avatar-1">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-2.png" loading="lazy" alt="avatar-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-3.png" loading="lazy" alt="avatar-3">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-4.png" loading="lazy" alt="avatar-4">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-5.png" loading="lazy" alt="avatar-5">
+                                        <div class="avatar avatar-sm border border-2 border-white d-flex align-items-center justify-content-center bg-success">
+                                            <span class="avatar-text" style="font-size:.7rem;">+5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="gap-1 my-2 my-md-0 flex-grow-1 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Progress:</p>
+                                    <div class="progress" style="height:3px;">
+                                        <div class="progress-bar bg-warning" style="width: 40%"></div>
+                                    </div>
+                                    <small class="text-muted">40%</small>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="col-md-12 col-sm-6">
+                        <article class="card mini rounded-4">
+                            <div class="card-title d-flex align-items-center justify-content-between px-3 rounded-top-4">
+                                <div class="fs-12 opacity-75 text-truncate">
+                                    #PRJ-001
+                                </div>
+                                <div class="dropdown d-flex align-items-center gap-2">
+                                    <a href="#" aria-label="add new in cards"><i class="bi bi-plus"></i></a>
+                                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Card Action"><i class="bi bi-three-dots"></i></a>
+                                    <ul class="dropdown-menu li_animate shadow rounded-4 p-3 fs-14">
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-share"></i>Share</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-pencil-square"></i>Remane</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-box-arrow-up-right"></i>Copy Link Address</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-arrows-move"></i>Move to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-copy"></i>Copy to</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-shield-check"></i>Make Private</a></li>
+                                        <li><a class="dropdown-item rounded-pill" href="#"><i class="me-2 bi bi-download"></i>Download</a></li>
+                                                
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Project name and action -->
+                            <div class="card-body d-flex gap-2 gap-md-3 flex-column flex-md-row text-center text-md-start align-items-center align-items-md-start">
+                                <img class="avatar avatar-lg rounded-4 border border-2 border-white" src="../assets/images/brand-logos/brand-4.png" loading="lazy" alt="avatar-1">
+                                <a href="project-detail.html" class="d-flex flex-column gap-2 gap-md-0 flex-grow-1 align-items-center align-items-md-start text-decoration-none color-inherit">
+                                    <h6 class="mb-0 mt-md-2">Inventory Control System</h6>
+                                    <p class="mb-0">Monitor stock levels, suppliers, and warehouse operations.</p>
+                                </a>
+                                <div class="flex-wrap gap-1 my-2 my-md-0 col-md-2 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Status:</p>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary">Active</span>
+                                </div>
+                                <div class="flex-wrap gap-0">
+                                    <p class="fs-12 mb-1">Action:</p>
+                                    <div class="d-flex gap-1">
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Chat" data-bs-toggle="offcanvas" data-bs-target="#chat_drawer" aria-controls="chat_drawer"><i class="bi bi-chat"></i></button>
+                                        <a class="btn btn-ripple btn-light btn-sm" href="project-detail.html" aria-label="project detail"><i class="bi bi-eye"></i></a>
+                                        <button class="btn btn-ripple btn-light btn-sm" aria-label="Delete"><i class="bi bi-trash3"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Project information -->
+                            <div class="card-body d-flex align-items-center justify-content-between gap-3 gap-md-4 border-top">
+                                <div>
+                                    <small class="text-muted fs-12">Deadline</small>
+                                    <h6 class="mb-0 fw-semibold">20 Aug 2026</h6>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="d-none d-md-inline-block col-md-2">
+                                    <small class="text-muted fs-12">Client</small>
+                                    <a class="d-flex align-items-center gap-1 small text-decoration-none color-inherit" href="#"><img class="avatar avatar-xs" src="../assets/images/avatar/avatar-8.png" alt="client avatar">Startup X</a>
+                                </div>
+                                <div class="vr"></div>
+                                <div>
+                                    <small class="text-muted fs-12">Team</small>
+                                    <div class="d-flex align-items-center avatar-group ps-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-1.png" loading="lazy" alt="avatar-1">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-2.png" loading="lazy" alt="avatar-2">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-3.png" loading="lazy" alt="avatar-3">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-4.png" loading="lazy" alt="avatar-4">
+                                        <img class="avatar avatar-sm border border-2 border-white" src="../assets/images/avatar/avatar-5.png" loading="lazy" alt="avatar-5">
+                                        <div class="avatar avatar-sm border border-2 border-white d-flex align-items-center justify-content-center bg-success">
+                                            <span class="avatar-text" style="font-size:.7rem;">+5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="vr d-none d-md-inline-block"></div>
+                                <div class="gap-1 my-2 my-md-0 flex-grow-1 d-none d-md-inline-block">
+                                    <p class="fs-12 mb-2">Progress:</p>
+                                    <div class="progress" style="height:3px;">
+                                        <div class="progress-bar bg-warning" style="width: 40%"></div>
+                                    </div>
+                                    <small class="text-muted">40%</small>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- Menu toggle fix view only small device -->
+        <button class="bg-primary bottom-0 d-lg-none end-0 fs-2 mb-5 me-3 navbar-toggler p-2 position-fixed rounded-circle text-white z-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBodyMenu" aria-controls="offcanvasMenu" aria-label="Toggle navigation">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+</main>
