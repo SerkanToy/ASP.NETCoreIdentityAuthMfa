@@ -19,7 +19,7 @@ namespace NETCoreIdentityMFA.Api.Controllers
         }
 
         [HttpPost,ActionName("login")]
-        public async Task<ActionResult> Authenticate([FromBody] LoginDto loginDto)
+        public async Task<ActionResult<DenemDto>> Authenticate([FromBody] LoginDto loginDto)
         {
             if(!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -31,7 +31,7 @@ namespace NETCoreIdentityMFA.Api.Controllers
                     new Claim(ClaimTypes.Name, loginDto.Email),
                     new Claim(ClaimTypes.Email, loginDto.Email),
                     new Claim(ClaimTypes.NameIdentifier, loginDto.Password),
-                    //new Claim(ClaimTypes.Role, "Admin,Manager,Archive"),
+                    //new Claim(ClaimTypes., "Admin,Manager,Archive"),
                     new Claim("FullName","Admin ADMİN"),
                     new Claim("Departman","Archive"),  
                     new Claim("Admin","true"),
@@ -39,10 +39,10 @@ namespace NETCoreIdentityMFA.Api.Controllers
                 };
 
                 var expiresAt = DateTime.UtcNow.AddMinutes(10);
-                return Ok(new
+                return Ok(new DenemDto
                 {
-                    access_token = CreateToken(claims, expiresAt),
-                    expires_at = expiresAt
+                    AccessToken = CreateToken(claims, expiresAt),
+                    ExpiresAt = expiresAt
                 });
 
             }
@@ -69,7 +69,7 @@ namespace NETCoreIdentityMFA.Api.Controllers
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
-                Expires = expiresAt,
+                Expires = expiresAt,                
                 SigningCredentials = new SigningCredentials(
                     new SymmetricSecurityKey(
                             System.Text.Encoding.UTF8.GetBytes(

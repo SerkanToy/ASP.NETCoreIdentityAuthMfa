@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using NETCoreIdentityMFA.Ui.Models.PolicyAuthorization;
 using NETCoreIdentityMFA.Ui.Models.PolicyAuthorization.Handler;
+using System.Net.Http.Headers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,14 +38,15 @@ builder.Services.AddAuthorization(opt =>
     opt.AddPolicy(name: "HRManager", policy => policy.Requirements.Add(new HRManagerProbationRequirement(3)));
 });
 
-builder.Services.AddSingleton<IAuthorizationHandler, DepartmanAuthorizationHandler>();
-builder.Services.AddSingleton<IAuthorizationHandler, HRManagerProbationHandler>();
-
 builder.Services.AddHttpClient("Api", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration.GetSection("ApiUrl").Value!);
-    client.DefaultRequestHeaders.Add("Accept", "application/json");
+    client.DefaultRequestHeaders.Accept.Add(
+        new MediaTypeWithQualityHeaderValue("application/json"));
 });
+
+builder.Services.AddSingleton<IAuthorizationHandler, DepartmanAuthorizationHandler>();
+builder.Services.AddSingleton<IAuthorizationHandler, HRManagerProbationHandler>();
 
 var app = builder.Build();
 

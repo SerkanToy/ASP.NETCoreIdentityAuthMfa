@@ -1,16 +1,36 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NETCoreIdentityMFA.Api.Models.DTOs;
 
 namespace NETCoreIdentityMFA.Api.Controllers
 {
-    [Authorize]
+    //[Authorize]
+    //[Authorize(AuthenticationSchemes = "SerkanToy")]
+    [Authorize(AuthenticationSchemes = AuthSchemes)]
     [Route("[controller]/[action]")]
     [ApiController]
     public class ProjectController : ControllerBase
     {
-        //[Authorize(AuthenticationSchemes = "CookieAuth", Policy = "ArchiveDepartman")]
+        //private const string AuthSchemes = $"{JwtBearerDefaults.AuthenticationScheme}";
+        private const string AuthSchemes = $"SerkanToy";
+        public ProjectController()
+        {
+           
+        }
+
+        //[Authorize(AuthenticationSchemes = "SerkanToy", Policy = "ArchiveDepartman")]
+       
+        //[Authorize]
         public async Task<ActionResult> GetAll()
+        {
+            return Ok(await Task.Run(() => { return GetAllProjects(); }));
+        }
+
+
+        [Authorize]
+        public async Task<ActionResult> GetAllTwo()
         {
             return Ok(await Task.Run(() => { return GetAllProjects(); }));
         }
