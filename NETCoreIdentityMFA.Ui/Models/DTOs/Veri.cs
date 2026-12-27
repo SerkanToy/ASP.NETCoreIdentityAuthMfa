@@ -2,10 +2,15 @@
 {
     public class Veri
     {
-        public int Id { get; set; }
-        public string VeriNo { get; set; }
+        public string Id { get; set; }
         public string Name { get; set; }
-        public string Explanation { get; set; }
-        public ICollection<Tasks> Tasks { get; set; }
+        public string Phone { get; set; }
+        public string FirstName { get; set; }
+        public string SurName { get; set; }
+        public bool Read { get; set; }
+        public bool NotRead { get; set; }
+        public bool IsDelete { get; set; }
+        public DateOnly Annals { get; set; }
+        public TimeOnly Watch { get; set; }
     }
 }

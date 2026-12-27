@@ -1,7 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using NETCoreIdentityMFA.Api.Models.DTOs;
+using NETCoreIdentityMFA.Api.Models.Entities.Users;
+using NETCoreIdentityMFA.Ui.Data;
 using System.Net;
 using System.Security.Claims;
 
@@ -12,10 +17,14 @@ namespace NETCoreIdentityMFA.Api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IConfiguration configuration;
+        private readonly Context context;
+        private readonly UserManager<UserApp> userManager;
 
-        public AuthController(IConfiguration configuration)
+        public AuthController(IConfiguration configuration, Context context, UserManager<UserApp> userManager)
         {
             this.configuration = configuration;
+            this.context = context;
+            this.userManager = userManager;
         }
 
         [HttpPost,ActionName("login")]
@@ -24,7 +33,22 @@ namespace NETCoreIdentityMFA.Api.Controllers
             if(!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            if (loginDto.Email == "admin@admin.com" && loginDto.Password == "password")
+            var user = await userManager.FindByEmailAsync(loginDto.Email);
+
+            if (user is null)
+            {
+                ModelState.AddModelError("404", "Kullanıcı Bulunamadı");
+                return BadRequest(new
+                {
+                    Title = "404",
+                    Status = StatusCodes.Status404NotFound,
+                });
+            }
+                
+
+            var isUser = await userManager.CheckPasswordAsync(user,loginDto.Password);
+
+            if (isUser)
             {
                 var claims = new List<Claim> 
                 { 
@@ -65,7 +89,6 @@ namespace NETCoreIdentityMFA.Api.Controllers
                     claimsDic.Add(item.Type, item.Value);
                  }
             }
-
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
@@ -73,7 +96,7 @@ namespace NETCoreIdentityMFA.Api.Controllers
                 SigningCredentials = new SigningCredentials(
                     new SymmetricSecurityKey(
                             System.Text.Encoding.UTF8.GetBytes(
-                                configuration["Jwt:Key"]??string.Empty)), 
+                                configuration["Jwt:Key"] ??string.Empty)), 
                             SecurityAlgorithms.HmacSha256Signature),
                 Issuer = configuration["Jwt:Issuer"],
                 Audience = configuration["Jwt:Audience"],

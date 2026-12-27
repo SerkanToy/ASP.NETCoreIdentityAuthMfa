@@ -58,15 +58,18 @@ nunit-*.xml
 
 README.md
 
-#NETCoreIdentityMFA.Api/wwwroot
-#NETCoreIdentityMFA.Ui/wwwroot
+NETCoreIdentityMFA.Api/wwwroot
+NETCoreIdentityMFA.Ui/wwwroot
+#NETCoreIdentityMFA.Api/wwwroot/**
+#NETCoreIdentityMFA.Ui/wwwroot/**
 
 #ecommerce.dashboards/wwwroot/**
 #ecommerce.webui/wwwroot/**
 
 NETCoreIdentityMFA.Api/Migrations
 NETCoreIdentityMFA.Api/Migrations/**
-#NETCoreIdentityMFA.Api.Infrastructure/Context
-#NETCoreIdentityMFA.Api.Infrastructure/Context/**
-#NETCoreIdentityMFA.Api.Infrastructure/Configurations
-#NETCoreIdentityMFA.Api.Infrastructure/Configurations/**
+#NETCoreIdentityMFA.Api/Data
+#NETCoreIdentityMFA.Api/Data/*
+#NETCoreIdentityMFA.Api/Data/Context/**
+#NETCoreIdentityMFA.Api/Data/Configurations
+#NETCoreIdentityMFA.Api/Data/Configurations/**

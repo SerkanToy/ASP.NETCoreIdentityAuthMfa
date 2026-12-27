@@ -11,6 +11,7 @@ namespace NETCoreIdentityMFA.Api.Models.Entities.Users
             CreateAt = DateTime.UtcNow;
             IsActive = true;
             Roles = new List<UserRoleBridge>();
+            InputBox = new List<InputBox>();
         }
 
         public string FirstName { get; set; }
@@ -22,6 +23,7 @@ namespace NETCoreIdentityMFA.Api.Models.Entities.Users
         public ICollection<AppUserToken> Tokens { get; set; }
         [NotMapped]
         public ICollection<UserRoleBridge> UserRoleBridge { get; set; }
+        public ICollection<InputBox> InputBox { get; set; }
         public string? Salt { get; set; }
 
         #region Audit Log

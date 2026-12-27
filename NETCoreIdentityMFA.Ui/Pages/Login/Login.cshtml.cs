@@ -1,8 +1,8 @@
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using NETCoreIdentityMFA.Ui.Models;
-using System.Security.Claims;
+using NETCoreIdentityMFA.Ui.Models.DTOs;
+using System.Net.Http.Headers;
 
 namespace NETCoreIdentityMFA.Ui.Pages.Login
 {
@@ -10,6 +10,13 @@ namespace NETCoreIdentityMFA.Ui.Pages.Login
     {
         [BindProperty]
         public CredentialViewModel Credential { get; set; } = new CredentialViewModel();
+        private readonly IHttpClientFactory httpClientFactory;
+
+        public LoginModel(IHttpClientFactory httpClientFactory)
+        {
+            this.httpClientFactory = httpClientFactory;
+        }
+
         public void OnGet()
         {
         }
@@ -18,7 +25,16 @@ namespace NETCoreIdentityMFA.Ui.Pages.Login
         {
             if (!ModelState.IsValid) return Page();
 
-            if (Credential.UserName == "admin@admin.com" && Credential.Password == "password")
+            var httpClient = httpClientFactory.CreateClient("Api");
+            var res = await httpClient.PostAsJsonAsync("Auth/login", new LoginDto { Email = Credential.UserName, Password = Credential.Password });
+            res.EnsureSuccessStatusCode();
+            DenemDto strJwt = await res.Content.ReadFromJsonAsync<DenemDto>() ?? new DenemDto();
+            //res.RequestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", strJwt!.AccessToken);             
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", strJwt!.AccessToken);
+            //httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("SerkanToy", strJwt!.AccessToken);
+            //Projects = await httpClient.GetFromJsonAsync<List<Veri>>("Project/GetAll") ?? new List<Veri>();
+
+            /*if (Credential.UserName == "admin@admin.com" && Credential.Password == "password")
             {
                 var claims = new List<Claim>
                 {
@@ -93,8 +109,8 @@ namespace NETCoreIdentityMFA.Ui.Pages.Login
                 await HttpContext.SignInAsync("CookieAuth", claimsPrincipal);
                 return await Task.Run(() => { return RedirectToPage("/Index"); });
 
-            }
-            
+            }*/
+
             return Page();
         }
     }

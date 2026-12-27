@@ -48,6 +48,13 @@ builder.Services.AddHttpClient("Api", client =>
 builder.Services.AddSingleton<IAuthorizationHandler, DepartmanAuthorizationHandler>();
 builder.Services.AddSingleton<IAuthorizationHandler, HRManagerProbationHandler>();
 
+builder.Services.AddSession(session =>
+{
+    session.Cookie.HttpOnly = true;
+    session.IdleTimeout = TimeSpan.FromMinutes(20);
+    session.Cookie.IsEssential = true;
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -1,9 +1,7 @@
-﻿using Microsoft.AspNetCore.Cryptography.KeyDerivation;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NETCoreIdentityMFA.Api.Models.Entities.Users;
-using System.Security.Cryptography;
 
 namespace NETCoreIdentityMFA.Api.Data.UserCon
 {
@@ -13,7 +11,7 @@ namespace NETCoreIdentityMFA.Api.Data.UserCon
         {
             builder.HasKey(u => u.Id);
             builder.HasIndex(u => u.Email).IsUnique();
-           // builder.HasMany(u => u.Roles).WithOne(y => y.UserApp).OnDelete(DeleteBehavior.NoAction);
+            builder.HasMany(u => u.InputBox).WithOne(y => y.UserApp).OnDelete(DeleteBehavior.NoAction);
             builder.HasData(User());
         }
 
