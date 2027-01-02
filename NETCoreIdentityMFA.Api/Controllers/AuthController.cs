@@ -1,13 +1,11 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
+using NETCoreIdentityMFA.Api.Models;
 using NETCoreIdentityMFA.Api.Models.DTOs;
 using NETCoreIdentityMFA.Api.Models.Entities.Users;
 using NETCoreIdentityMFA.Ui.Data;
-using System.Net;
 using System.Security.Claims;
 
 namespace NETCoreIdentityMFA.Api.Controllers
@@ -19,16 +17,18 @@ namespace NETCoreIdentityMFA.Api.Controllers
         private readonly IConfiguration configuration;
         private readonly Context context;
         private readonly UserManager<UserApp> userManager;
+        private readonly RoleManager<RoleApp> roleManager;
 
-        public AuthController(IConfiguration configuration, Context context, UserManager<UserApp> userManager)
+        public AuthController(IConfiguration configuration, Context context, UserManager<UserApp> userManager, RoleManager<RoleApp> roleManager)
         {
             this.configuration = configuration;
             this.context = context;
             this.userManager = userManager;
+            this.roleManager = roleManager;
         }
 
         [HttpPost,ActionName("login")]
-        public async Task<ActionResult<DenemDto>> Authenticate([FromBody] LoginDto loginDto)
+        public async Task<ActionResult<JwtToken>> Authenticate([FromBody] LoginDto loginDto)
         {
             if(!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -44,31 +44,31 @@ namespace NETCoreIdentityMFA.Api.Controllers
                     Status = StatusCodes.Status404NotFound,
                 });
             }
-                
 
             var isUser = await userManager.CheckPasswordAsync(user,loginDto.Password);
-
+            var roles = await userManager.GetRolesAsync(user);
             if (isUser)
             {
                 var claims = new List<Claim> 
                 { 
-                    new Claim(ClaimTypes.Name, loginDto.Email),
-                    new Claim(ClaimTypes.Email, loginDto.Email),
-                    new Claim(ClaimTypes.NameIdentifier, loginDto.Password),
-                    //new Claim(ClaimTypes., "Admin,Manager,Archive"),
-                    new Claim("FullName","Admin ADMİN"),
+                    new Claim(ClaimTypes.Name, user.UserName!),
+                    new Claim(ClaimTypes.Email, user.Email!),
+                    new Claim(ClaimTypes.NameIdentifier, user.Id),
+                    new Claim("FullName",$"{user.FirstName} {user.LastName}"),
+                    new Claim(ClaimTypes.Role, String.Join(",",roles)),
+                    
+                
                     new Claim("Departman","Archive"),  
                     new Claim("Admin","true"),
                     new Claim("EmploymentDate","2026-01-01")
                 };
 
                 var expiresAt = DateTime.UtcNow.AddMinutes(10);
-                return Ok(new DenemDto
+                return Ok(new JwtToken
                 {
                     AccessToken = CreateToken(claims, expiresAt),
                     ExpiresAt = expiresAt
                 });
-
             }
 
             ModelState.AddModelError("Unauthorized", "You are not authorized to access the endpoint.");
@@ -108,5 +108,8 @@ namespace NETCoreIdentityMFA.Api.Controllers
 
             return tokenHandler.CreateToken(tokenDescriptor);
         }
+
+
+        
     }
 }
